@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="gh-bg" cx="28%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#04504B" />
+      <stop offset="100%" stop-color="#012826" />
+    </radialGradient>
+    <linearGradient id="gh-hex" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA057" />
+      <stop offset="55%" stop-color="#FF6A1F" />
+      <stop offset="100%" stop-color="#E2520B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded deep-teal brand tile -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#gh-bg)" />
+
+  <!-- Subtle outer honeycomb hexagon accent -->
+  <polygon
+    points="32,9 51,20 51,44 32,55 13,44 13,20"
+    fill="none"
+    stroke="url(#gh-hex)"
+    stroke-width="3.2"
+    stroke-linejoin="round"
+  />
+
+  <!-- Crisp geometric G monogram in warm cream -->
+  <path
+    d="M41.2 26.2 A11.8 11.8 0 1 0 42.4 36.2 H32.5 V31.1 H43.2"
+    fill="none"
+    stroke="#F3EBDD"
+    stroke-width="5.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Saffron spark dot -->
+  <circle cx="43.5" cy="24.2" r="2.8" fill="#FF8A4C" />
+</svg>

@@ -1,0 +1,6 @@
+{
+  "name": "Kestrel Studio",
+  "description": "Independent architecture, industrial design, and exhibition studio sample showcase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

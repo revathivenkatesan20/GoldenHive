@@ -1,0 +1,431 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-teal-deep: #013230;
+  --color-teal-surface: #05423f;
+  --color-teal-ink: #012422;
+  --color-cream: #f3ebdd;
+  --color-cream-soft: #faf6ee;
+  --color-orange-accent: #ff6a1f;
+  --color-orange-dark: #e25711;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f3ebdd;
+    color: #013230;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Golden-ratio subtle torn diagonal transition between Cream and Deep Teal */
+.golden-split-edge {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (min-width: 1024px) {
+  .golden-split-edge {
+    clip-path: polygon(6% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #013230 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes basket-bounce {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.08);
+  }
+  65% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-basket-bounce {
+  animation: basket-bounce 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes reward-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes reward-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 106, 31, 0.32), 0 8px 20px rgba(255, 106, 31, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 106, 31, 0), 0 12px 26px rgba(255, 106, 31, 0.28);
+  }
+}
+
+@keyframes reward-active-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 106, 31, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(255, 106, 31, 0);
+  }
+}
+
+@keyframes reward-rise-fade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(0.86);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.04);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -44px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -70px) scale(0.95);
+  }
+}
+
+@keyframes reward-spark {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 32px), var(--dy, -42px)) scale(0.25);
+  }
+}
+
+.animate-reward-float {
+  animation: reward-float 3.2s ease-in-out infinite;
+}
+
+.animate-reward-node-earned {
+  animation: reward-float 3.4s ease-in-out infinite, reward-glow 2.8s ease-in-out infinite;
+}
+
+.animate-reward-active-ring {
+  animation: reward-active-ring 2s ease-in-out infinite;
+}
+
+.animate-reward-rise-fade {
+  animation: reward-rise-fade 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-reward-spark {
+  animation: reward-spark 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes offers-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-offers-marquee {
+  animation: offers-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrap:hover .animate-offers-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes hero-card-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(-0.8deg);
+  }
+}
+
+.animate-hero-card-float {
+  animation: hero-card-float 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes admin-kpi-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-admin-kpi {
+  opacity: 0;
+  animation: admin-kpi-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Landing Page Value Cards — Spotlight, 3D Tilt & Staggered Reveal */
+.pillar-card {
+  position: relative;
+  overflow: hidden;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+    translate3d(0, var(--lift, 0px), 0);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.32s ease,
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.pillar-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 106, 31, 0.14),
+    rgba(255, 106, 31, 0.03) 45%,
+    transparent 72%
+  );
+}
+
+.pillar-card:hover::before {
+  opacity: 1;
+}
+
+.pillar-card::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -120%;
+  width: 55%;
+  pointer-events: none;
+  transform: skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  opacity: 0;
+}
+
+.pillar-card:hover::after {
+  opacity: 1;
+  animation: pillar-sheen 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pillar-card-dark::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+}
+
+@keyframes pillar-sheen {
+  0% {
+    left: -120%;
+  }
+  100% {
+    left: 165%;
+  }
+}
+
+@keyframes pillar-route-dot {
+  0% {
+    left: 4%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    left: 96%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+}
+
+.animate-pillar-route-dot {
+  animation: pillar-route-dot 2.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes pillar-soft-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-pillar-bob {
+  animation: pillar-soft-bob 3.6s ease-in-out infinite;
+}
+
+@keyframes pillar-pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-pillar-pulse-ring {
+  animation: pillar-pulse-ring 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Heart Favourite Burst Animation */
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  22% {
+    transform: scale(0.72);
+  }
+  52% {
+    transform: scale(1.38);
+  }
+  74% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-heart-pop {
+  animation: heart-pop 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes heart-unlike-tap {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.78);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-heart-unlike {
+  animation: heart-unlike-tap 0.24s ease-out forwards;
+}
+
+@keyframes heart-burst-ring {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.35);
+    border-width: 3px;
+  }
+  65% {
+    opacity: 0.55;
+    border-width: 1.5px;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.15);
+    border-width: 0.5px;
+  }
+}
+
+.animate-heart-burst-ring {
+  animation: heart-burst-ring 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heart-burst-particle {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--angle, 0deg)) translateY(0px) scale(0.45);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--angle, 0deg)) translateY(calc(var(--dist, 28px) * 0.65)) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle, 0deg)) translateY(var(--dist, 28px)) scale(0.15);
+  }
+}
+
+.animate-heart-burst-particle {
+  animation: heart-burst-particle 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
